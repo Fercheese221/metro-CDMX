@@ -1,0 +1,13 @@
+jupyterlab
+numpy
+pandas
+pyarrow
+requests
+matplotlib
+seaborn
+statsmodels
+scikit-learn
+lightgbm
+prophet
+networkx
+geopandas
