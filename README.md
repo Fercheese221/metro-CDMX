@@ -30,12 +30,16 @@ metro-cdmx/
 ├── docs/
 │   └── eventos_metro.md               # Cierres y eventos documentados con fuentes
 ├── notebooks/
-│   └── 01_obtencion_limpieza.ipynb    # Fase 1: diagnóstico y limpieza
+│   ├── 01_obtencion_limpieza.ipynb    # Fase 1: diagnóstico y limpieza
+│   └── 02_exploracion.ipynb           # Fase 2: análisis exploratorio
+├── reports/
+│   └── figures/                       # Gráficas generadas por los notebooks
 ├── scripts/
 │   └── descargar_datos.py             # Descarga de los datos del portal
 ├── src/
 │   └── metro_cdmx/                    # Funciones compartidas entre notebooks
 │       ├── __init__.py
+│       ├── graficas.py                # Estilo común de las gráficas
 │       └── limpieza.py                # Codificación, nombres y periodos sin servicio
 ├── .gitignore
 ├── environment.yml
@@ -44,7 +48,7 @@ metro-cdmx/
 └── README.md
 ```
 
-La carpeta `data/` se genera localmente: `raw/` con el script de descarga y `processed/` al ejecutar el notebook de la fase 1.
+La carpeta `data/` se genera localmente: `raw/` con el script de descarga y `processed/` al ejecutar el notebook de la fase 1. Las figuras de `reports/figures/` sí se incluyen en el repositorio.
 
 ## Reproducir el entorno
 
