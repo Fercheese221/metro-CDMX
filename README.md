@@ -88,8 +88,8 @@ Los dos comandos se ejecutan desde la raíz del repositorio: además de las depe
   - [x] `src/metro_cdmx/limpieza.py` (codificación, nombres y periodos sin servicio)
   - [x] `notebooks/01_obtencion_limpieza.ipynb`
   - [x] `docs/eventos_metro.md` (cierres documentados con fuentes)
-- [ ] **Fase 2. Análisis exploratorio**
-  - [ ] `notebooks/02_exploracion.ipynb`
+- [x] **Fase 2. Análisis exploratorio**
+  - [x] `notebooks/02_exploracion.ipynb`
 - [ ] **Fase 3. Pronóstico**
   - [ ] Variables de calendario y de días sin servicio en `src/metro_cdmx/`
   - [ ] Modelo base y esquema de validación con ventanas temporales
