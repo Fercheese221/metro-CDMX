@@ -12,30 +12,39 @@ Las dos primeras forman el proyecto principal. La tercera es una extensión que 
 
 | Fuente | Contenido | Uso |
 |---|---|---|
-| [Datos Abiertos CDMX: Afluencia diaria del Metro](https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx) | Pasajeros por día, estación y línea desde 2010 | Fases 1–4 |
+| [Datos Abiertos CDMX: Afluencia diaria del Metro](https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx) | Entradas por día, estación y línea, de enero de 2021 a octubre de 2026 | Fases 1–4 |
 | Datos Abiertos CDMX: estaciones del Metro (capa geográfica) | Coordenadas de cada estación | Mapas y extensión |
 | Lista de adyacencia de la red (construida en el proyecto) | Qué estación sigue a cuál en cada línea, y transbordos | Extensión |
 
-Los datos crudos no se suben al repositorio: se descargan con el script de la fase 1.
-
-## Ruta de trabajo
-
-### Proyecto principal
-
-- [ ] **Fase 1. Obtención y limpieza.** Descarga de la afluencia diaria, unificación de nombres de estaciones (acentos, estaciones de transbordo registradas una vez por línea) y tratamiento de huecos por estaciones cerradas.
-- [ ] **Fase 2. Análisis exploratorio.** Tendencia de largo plazo, estacionalidad semanal y anual, efecto de la pandemia y concentración de la afluencia por estación y línea.
-- [ ] **Fase 3. Pronóstico.** Modelo base ingenuo estacional, SARIMA, Prophet y gradient boosting con variables de calendario. Validación con ventanas temporales que avanzan (no partición aleatoria); métricas MASE y MAPE.
-- [ ] **Fase 4. Efecto causal de los cierres.** Línea 12 (2021) y Línea 1 (2022). Los modelos de la fase 3 sirven como contrafactual; contraste con diferencias en diferencias y control sintético.
-- [ ] **Fase 5. Conclusiones.** Resumen de resultados, limitaciones y siguientes pasos.
-
-### Extensión: la red como grafo
-
-- [ ] **E1. Construcción y centralidad.** Grafo de estaciones, tramos y transbordos. Grado, intermediación y cercanía. ¿La centralidad topológica explica la afluencia real?
-- [ ] **E2. Robustez.** Eliminación aleatoria y dirigida de estaciones (por intermediación y por afluencia): fragmentación y pérdida de eficiencia. Simulación del cierre de la Línea 12 y comparación con lo medido en la fase 4.
+Los datos crudos no se suben al repositorio: se descargan con `python scripts/descargar_datos.py`.
 
 ## Estructura del repositorio
 
-Las carpetas y archivos se añaden conforme se terminan las fases.
+```
+metro-cdmx/
+├── data/                              # No se sube al repositorio (.gitignore)
+│   ├── raw/                           # CSV descargados del portal
+│   └── processed/
+│       ├── afluencia_limpia.parquet   # Base limpia (fase 1)
+│       └── periodos_sin_servicio.csv  # Cierres de más de una semana (fase 1)
+├── docs/
+│   └── eventos_metro.md               # Cierres y eventos documentados con fuentes
+├── notebooks/
+│   └── 01_obtencion_limpieza.ipynb    # Fase 1: diagnóstico y limpieza
+├── scripts/
+│   └── descargar_datos.py             # Descarga de los datos del portal
+├── src/
+│   └── metro_cdmx/                    # Funciones compartidas entre notebooks
+│       ├── __init__.py
+│       └── limpieza.py                # Codificación, nombres y periodos sin servicio
+├── .gitignore
+├── environment.yml
+├── pyproject.toml
+├── requirements.txt
+└── README.md
+```
+
+La carpeta `data/` se genera localmente: `raw/` con el script de descarga y `processed/` al ejecutar el notebook de la fase 1.
 
 ## Reproducir el entorno
 
@@ -54,4 +63,51 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Los notebooks se suben con sus salidas para que puedan leerse directamente en GitHub.
+Los dos comandos se ejecutan desde la raíz del repositorio: además de las dependencias, instalan en modo editable el paquete `metro_cdmx` (carpeta `src/`), que contiene las funciones compartidas entre notebooks.
+
+## Plan de trabajo
+
+**Fase 1. Obtención y limpieza.** Configuración del repositorio (estructura de carpetas, `.gitignore`, dependencias y paquete `metro_cdmx` instalable). Descarga de la afluencia diaria desde el portal de Datos Abiertos mediante su API. Diagnóstico de las bases simple y desglosada: periodo cubierto, nulos, duplicados, codificación y nombres. Reparación de la doble codificación del texto y unificación de las variantes de nombres de líneas y estaciones, verificada con un criterio de éxito (12 líneas, 195 combinaciones de estación y línea, 2,130 días cada una). Identificación de los periodos sin servicio y documentación con fuentes de los cierres detectados (`docs/eventos_metro.md`).
+
+**Fase 2. Análisis exploratorio.** Tendencia de largo plazo y recuperación tras la pandemia (2021–2022), estacionalidad semanal y anual, efecto de días festivos y eventos, y concentración de la afluencia por estación y línea. Revisión de posibles saltos en la serie por el retiro del boleto magnético (2023–2024) y de cambios visibles en estaciones cercanas a los cierres.
+
+**Fase 3. Pronóstico.** Modelo base ingenuo estacional, SARIMA, Prophet y gradient boosting con variables de calendario. Los días sin servicio se excluyen o se tratan como intervenciones, no como demanda nula. Validación con ventanas temporales que avanzan (no partición aleatoria); métricas MASE y MAPE.
+
+**Fase 4. Efecto causal de los cierres.** Cierres y reaperturas escalonados de la Línea 12 (2021–2024) y de la Línea 1 (2022–2025), con fechas tomadas de `docs/eventos_metro.md`. Los modelos de la fase 3 sirven como contrafactual de lo que habría pasado sin el cierre; contraste con diferencias en diferencias y control sintético. Efecto sobre las estaciones cercanas y redistribución de la demanda en la red.
+
+**Fase 5. Documentación final.** Resultados principales con gráficas en este README, limitaciones e instrucciones para reproducir el análisis.
+
+**Extensión: la red como grafo.** Construcción del grafo de la red (estaciones, tramos y transbordos) a partir de una lista de adyacencia hecha en el proyecto y de la capa geográfica de estaciones. Medidas de centralidad (grado, intermediación y cercanía) y comparación con la afluencia real. Análisis de robustez ante la eliminación aleatoria y dirigida de estaciones, y simulación del cierre de la Línea 12 para contrastar lo que predice la topología con lo medido en la fase 4.
+
+## Ruta de trabajo
+
+- [x] **Fase 1. Obtención y limpieza**
+  - [x] Estructura de carpetas y `.gitignore`
+  - [x] `requirements.txt`, `environment.yml` y `pyproject.toml`
+  - [x] `scripts/descargar_datos.py`
+  - [x] `src/metro_cdmx/limpieza.py` (codificación, nombres y periodos sin servicio)
+  - [x] `notebooks/01_obtencion_limpieza.ipynb`
+  - [x] `docs/eventos_metro.md` (cierres documentados con fuentes)
+- [ ] **Fase 2. Análisis exploratorio**
+  - [ ] `notebooks/02_exploracion.ipynb`
+- [ ] **Fase 3. Pronóstico**
+  - [ ] Variables de calendario y de días sin servicio en `src/metro_cdmx/`
+  - [ ] Modelo base y esquema de validación con ventanas temporales
+  - [ ] SARIMA, Prophet y gradient boosting
+  - [ ] `notebooks/03_pronostico.ipynb`
+- [ ] **Fase 4. Efecto causal de los cierres**
+  - [ ] Definición de intervenciones y grupos de control
+  - [ ] Contrafactual con los modelos de la fase 3
+  - [ ] Diferencias en diferencias y control sintético
+  - [ ] `notebooks/04_efecto_cierres.ipynb`
+- [ ] **Fase 5. Documentación final**
+  - [ ] Resultados y gráficas en el README
+  - [ ] Instrucciones de reproducción
+- [ ] **Extensión: la red como grafo**
+  - [ ] E1. Lista de adyacencia de la red (tramos y transbordos)
+  - [ ] E2. Construcción del grafo con la capa geográfica de estaciones
+  - [ ] E3. Centralidad y comparación con la afluencia
+  - [ ] E4. Robustez y simulación del cierre de la Línea 12
+  - [ ] E5. Documentación
+
+

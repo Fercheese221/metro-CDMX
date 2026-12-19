@@ -1,0 +1,15 @@
+﻿# Datos (se descargan con scripts/descargar_datos.py)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db

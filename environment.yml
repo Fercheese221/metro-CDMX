@@ -16,3 +16,6 @@ dependencies:
   - prophet
   - networkx
   - geopandas
+  - pip
+  - pip:
+      - -e .
