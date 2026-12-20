@@ -32,8 +32,10 @@ metro-cdmx/
 ├── notebooks/
 │   ├── 01_obtencion_limpieza.ipynb    # Fase 1: diagnóstico y limpieza
 │   └── 02_exploracion.ipynb           # Fase 2: análisis exploratorio
+│   └── 03_pronostico.ipynb            # Fase 3: pronóstico por línea
 ├── reports/
 │   └── figures/                       # Gráficas generadas por los notebooks
+├── results/                           # Pronósticos y métricas (fase 3)
 ├── scripts/
 │   └── descargar_datos.py             # Descarga de los datos del portal
 ├── src/
@@ -41,6 +43,8 @@ metro-cdmx/
 │       ├── __init__.py
 │       ├── graficas.py                # Estilo común de las gráficas
 │       └── limpieza.py                # Codificación, nombres y periodos sin servicio
+│       └── calendario.py              # Festivos y variables de calendario
+│       └── pronostico.py              # Modelos y validación de origen móvil
 ├── .gitignore
 ├── environment.yml
 ├── pyproject.toml
@@ -94,11 +98,11 @@ Los dos comandos se ejecutan desde la raíz del repositorio: además de las depe
   - [x] `docs/eventos_metro.md` (cierres documentados con fuentes)
 - [x] **Fase 2. Análisis exploratorio**
   - [x] `notebooks/02_exploracion.ipynb`
-- [ ] **Fase 3. Pronóstico**
-  - [ ] Variables de calendario y de días sin servicio en `src/metro_cdmx/`
-  - [ ] Modelo base y esquema de validación con ventanas temporales
-  - [ ] SARIMA, Prophet y gradient boosting
-  - [ ] `notebooks/03_pronostico.ipynb`
+- [x] **Fase 3. Pronóstico**
+  - [x] Variables de calendario y de días sin servicio en `src/metro_cdmx/`
+  - [x] Modelo base y esquema de validación con ventanas temporales
+  - [x] SARIMA, Prophet y gradient boosting
+  - [x] `notebooks/03_pronostico.ipynb`
 - [ ] **Fase 4. Efecto causal de los cierres**
   - [ ] Definición de intervenciones y grupos de control
   - [ ] Contrafactual con los modelos de la fase 3

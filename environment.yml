@@ -16,6 +16,7 @@ dependencies:
   - prophet
   - networkx
   - geopandas
+  - holidays
   - pip
   - pip:
       - -e .

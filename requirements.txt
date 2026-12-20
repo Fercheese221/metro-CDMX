@@ -11,4 +11,5 @@ lightgbm
 prophet
 networkx
 geopandas
+holidays
 -e .

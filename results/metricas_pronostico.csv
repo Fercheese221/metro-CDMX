@@ -1,0 +1,93 @@
+conjunto,modelo,linea,MASE,MAPE,dias
+validacion,Gradient boosting,Línea 12,0.8508,5.4601,336
+validacion,Gradient boosting,Línea 2,0.8763,5.9052,293
+validacion,Gradient boosting,Línea 3,0.6812,5.3035,336
+validacion,Gradient boosting,Línea 4,0.7661,5.926,336
+validacion,Gradient boosting,Línea 5,0.6948,5.7504,336
+validacion,Gradient boosting,Línea 6,0.5285,5.3337,336
+validacion,Gradient boosting,Línea 7,0.698,4.9735,336
+validacion,Gradient boosting,Línea 8,0.7634,5.6088,336
+validacion,Gradient boosting,Línea 9,0.6529,5.1927,336
+validacion,Gradient boosting,Línea A,0.9221,6.5075,336
+validacion,Gradient boosting,Línea B,0.8393,5.6522,336
+validacion,Naive estacional,Línea 12,1.2309,9.0458,336
+validacion,Naive estacional,Línea 2,1.2726,9.3612,293
+validacion,Naive estacional,Línea 3,1.2038,10.6139,336
+validacion,Naive estacional,Línea 4,1.0107,9.013,336
+validacion,Naive estacional,Línea 5,1.103,9.7497,336
+validacion,Naive estacional,Línea 6,1.2221,13.1902,336
+validacion,Naive estacional,Línea 7,1.2364,10.2339,336
+validacion,Naive estacional,Línea 8,1.077,8.4579,336
+validacion,Naive estacional,Línea 9,1.0524,9.3286,336
+validacion,Naive estacional,Línea A,1.2,9.4219,336
+validacion,Naive estacional,Línea B,1.0903,8.1172,336
+validacion,Prophet,Línea 12,1.4026,9.5181,336
+validacion,Prophet,Línea 2,0.7776,5.6084,293
+validacion,Prophet,Línea 3,0.7687,6.3895,336
+validacion,Prophet,Línea 4,0.8032,6.4314,336
+validacion,Prophet,Línea 5,0.7698,6.2804,336
+validacion,Prophet,Línea 6,0.7412,7.3852,336
+validacion,Prophet,Línea 7,0.8857,6.6848,336
+validacion,Prophet,Línea 8,0.7181,5.2964,336
+validacion,Prophet,Línea 9,0.6984,5.6044,336
+validacion,Prophet,Línea A,0.9616,7.071,336
+validacion,Prophet,Línea B,0.853,5.7245,336
+validacion,SARIMA,Línea 12,0.8917,5.7623,336
+validacion,SARIMA,Línea 2,0.9024,6.3199,293
+validacion,SARIMA,Línea 3,0.8163,6.4851,336
+validacion,SARIMA,Línea 4,0.8581,6.8158,336
+validacion,SARIMA,Línea 5,0.7254,6.1133,336
+validacion,SARIMA,Línea 6,0.7545,7.3927,336
+validacion,SARIMA,Línea 7,0.8132,5.95,336
+validacion,SARIMA,Línea 8,0.7076,5.3711,336
+validacion,SARIMA,Línea 9,0.6513,5.3218,336
+validacion,SARIMA,Línea A,0.9476,6.8323,336
+validacion,SARIMA,Línea B,0.8234,5.6869,336
+prueba,Gradient boosting,Línea 1,0.7683,5.1343,223
+prueba,Gradient boosting,Línea 12,0.5359,4.0319,278
+prueba,Gradient boosting,Línea 2,0.7893,5.7556,166
+prueba,Gradient boosting,Línea 3,0.5413,4.7336,280
+prueba,Gradient boosting,Línea 4,0.4881,4.0691,280
+prueba,Gradient boosting,Línea 5,0.5646,4.9197,280
+prueba,Gradient boosting,Línea 6,0.6019,6.3806,280
+prueba,Gradient boosting,Línea 7,0.4413,3.6846,147
+prueba,Gradient boosting,Línea 8,0.5449,4.1094,279
+prueba,Gradient boosting,Línea 9,0.6704,6.0205,280
+prueba,Gradient boosting,Línea A,0.6558,4.5454,280
+prueba,Gradient boosting,Línea B,0.6221,4.5656,278
+prueba,Naive estacional,Línea 1,0.8385,6.2323,223
+prueba,Naive estacional,Línea 12,1.3467,10.3756,278
+prueba,Naive estacional,Línea 2,1.2282,9.0936,166
+prueba,Naive estacional,Línea 3,1.3171,11.9983,280
+prueba,Naive estacional,Línea 4,0.9756,8.9372,280
+prueba,Naive estacional,Línea 5,1.2139,10.8326,280
+prueba,Naive estacional,Línea 6,1.2973,14.5541,280
+prueba,Naive estacional,Línea 7,0.8546,6.8444,147
+prueba,Naive estacional,Línea 8,1.0969,8.746,279
+prueba,Naive estacional,Línea 9,1.0916,10.365,280
+prueba,Naive estacional,Línea A,1.2044,9.3051,280
+prueba,Naive estacional,Línea B,1.1305,8.753,278
+prueba,Prophet,Línea 1,1.607,10.5849,223
+prueba,Prophet,Línea 12,0.6286,4.741,278
+prueba,Prophet,Línea 2,0.5377,3.9007,166
+prueba,Prophet,Línea 3,0.6346,5.7076,280
+prueba,Prophet,Línea 4,0.585,5.1949,280
+prueba,Prophet,Línea 5,0.7299,6.363,280
+prueba,Prophet,Línea 6,0.6856,7.4676,280
+prueba,Prophet,Línea 7,0.581,4.8652,147
+prueba,Prophet,Línea 8,0.5654,4.4924,279
+prueba,Prophet,Línea 9,0.6157,5.6922,280
+prueba,Prophet,Línea A,0.7814,5.7621,280
+prueba,Prophet,Línea B,0.7101,5.2277,278
+prueba,SARIMA,Línea 1,0.9121,6.2738,223
+prueba,SARIMA,Línea 12,0.6778,5.0918,278
+prueba,SARIMA,Línea 2,0.6611,5.097,166
+prueba,SARIMA,Línea 3,0.7305,6.564,280
+prueba,SARIMA,Línea 4,0.5699,5.1491,280
+prueba,SARIMA,Línea 5,0.7616,6.7452,280
+prueba,SARIMA,Línea 6,0.7128,7.7232,280
+prueba,SARIMA,Línea 7,0.463,3.8887,147
+prueba,SARIMA,Línea 8,0.6256,4.9686,279
+prueba,SARIMA,Línea 9,0.5787,5.5702,280
+prueba,SARIMA,Línea A,0.8778,6.1652,280
+prueba,SARIMA,Línea B,0.6978,5.3188,278
