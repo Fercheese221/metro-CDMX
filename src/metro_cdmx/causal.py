@@ -19,7 +19,7 @@ def nombre_unidad(estacion, linea):
     return f"{estacion} ({linea.replace('Línea ', 'L')})"
 
 
-def panel_unidades(afluencia, unidades, frecuencia, inicio, fin, excluir_fechas=None):
+def panel_unidades(afluencia, unidades, frecuencia, inicio, fin, excluir_fechas=None, min_dias=1):
     """Afluencia media diaria por unidad y periodo (mes o semana), solo en días con servicio.
 
     Parámetros
@@ -28,6 +28,9 @@ def panel_unidades(afluencia, unidades, frecuencia, inicio, fin, excluir_fechas=
     unidades : lista de pares (estacion, linea).
     frecuencia : "MS" (mensual) o "W-MON" (semanas que empiezan en lunes).
     excluir_fechas : fechas que no se usan (por ejemplo, festivos).
+    min_dias : mínimo de días con datos para calcular la media de un periodo. Sirve para
+        descartar semanas a las que, al excluir fechas, les quedan pocos días: su media
+        dependería de qué días de la semana quedaron.
 
     Regresa un DataFrame periodo × unidad.
     """
@@ -39,7 +42,8 @@ def panel_unidades(afluencia, unidades, frecuencia, inicio, fin, excluir_fechas=
     d = d[d.index.isin(pares)].reset_index()
     d["unidad"] = [nombre_unidad(e, l) for e, l in zip(d["estacion"], d["linea"])]
     diaria = d.pivot_table(index="fecha", columns="unidad", values="afluencia", observed=True)
-    return diaria.resample(frecuencia, label="left", closed="left").mean()
+    agrupada = diaria.resample(frecuencia, label="left", closed="left")
+    return agrupada.mean().where(agrupada.count() >= min_dias)
 
 
 def a_formato_largo(panel, tratadas):
@@ -56,20 +60,28 @@ def a_formato_largo(panel, tratadas):
 # Diferencias en diferencias
 # ---------------------------------------------------------------------------
 
-def estudio_eventos(largo, fecha_evento, referencia=-1):
-    """Estudio de eventos mensual: efecto del grupo tratado en cada mes relativo al evento.
+def estudio_eventos(largo, fecha_evento, referencia=-1, frecuencia="M"):
+    """Estudio de eventos: efecto del grupo tratado en cada periodo relativo al evento.
 
-    Modelo: log(afluencia) = efecto fijo de unidad + efecto fijo de mes
-                             + suma_k beta_k · tratada · [mes relativo = k]
-    El mes de referencia (por defecto, el anterior al evento) tiene beta = 0.
+    Modelo: log(afluencia) = efecto fijo de unidad + efecto fijo de periodo
+                             + suma_k beta_k · tratada · [periodo relativo = k]
+    El periodo de referencia (por defecto, el anterior al evento) tiene beta = 0.
     Errores estándar agrupados por unidad.
+
+    frecuencia : "M" si los periodos son meses, "W" si son semanas que empiezan en
+    lunes. El periodo k = 0 es el que contiene la fecha del evento.
 
     Regresa una tabla con k, el coeficiente, su intervalo de confianza al 95% y el
     efecto en porcentaje.
     """
     datos = largo.copy()
-    evento = pd.Timestamp(fecha_evento).to_period("M")
-    datos["k"] = (datos["periodo"].dt.to_period("M") - evento).apply(lambda x: x.n)
+    if frecuencia == "M":
+        evento = pd.Timestamp(fecha_evento).to_period("M")
+        datos["k"] = (datos["periodo"].dt.to_period("M") - evento).apply(lambda x: x.n)
+    else:
+        fecha = pd.Timestamp(fecha_evento)
+        inicio_semana = fecha - pd.Timedelta(days=fecha.day_of_week)
+        datos["k"] = (datos["periodo"] - inicio_semana).dt.days // 7
     columnas = []
     for k in sorted(datos["k"].unique()):
         if k == referencia:
