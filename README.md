@@ -35,6 +35,7 @@ metro-cdmx/
 │   └── 03_pronostico.ipynb            # Fase 3: pronóstico por línea
 │   └── 04a_cierre_l1_oriente.ipynb    # Fase 4: efecto del cierre del tramo oriente de la L1
 │   └── 04b_cierre_l9.ipynb            # Fase 4: efecto del cierre del tramo elevado de la L9
+│   └── 04c_cierre_l1_poniente.ipynb   # Fase 4: efecto del cierre del tramo poniente de la L1
 ├── reports/
 │   └── figures/                       # Gráficas generadas por los notebooks
 ├── results/                           # Pronósticos y métricas (fase 3)
@@ -111,7 +112,8 @@ Los dos comandos se ejecutan desde la raíz del repositorio: además de las depe
   - [x] Diferencias en diferencias y control sintético (`src/metro_cdmx/causal.py`)
   - [x] `notebooks/04a_cierre_l1_oriente.ipynb`: tramo oriente de la Línea 1 (2022–2023)
   - [x] `notebooks/04b_cierre_l9.ipynb`: tramo elevado de la Línea 9 (2023–2024)
-  - [ ] Otros cierres: tramo poniente de la Línea 1 (2023–2025), Línea 12 (2021–2024)
+  - [x] `notebooks/04c_cierre_l1_poniente.ipynb`: tramo poniente de la Línea 1 (2023–2025)
+  - [ ] Otros cierres: Línea 12 (2021–2024)
 - [ ] **Fase 5. Documentación final**
   - [ ] Resultados y gráficas en el README
   - [ ] Instrucciones de reproducción

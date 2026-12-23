@@ -145,6 +145,53 @@ def diferencias_en_diferencias(largo, inicio_post, fin_post=None, excluir=None):
         "unidades de control": datos.loc[datos["tratada"] == 0, "unidad"].nunique(),
     }
 
+def diferencias_en_diferencias_fases(largo, fases):
+    """Efecto por fase de un evento escalonado.
+
+    Modelo: log(afluencia) = unidad + periodo + suma_j beta_j · tratada · [fase j]
+
+    Parámetros
+    ----------
+    fases : diccionario ordenado {nombre: (inicio, fin)}. Los periodos anteriores al
+        inicio de la primera fase son el periodo previo; los que no caen en el previo ni
+        en ninguna fase (por ejemplo, días de transición) no se usan.
+
+    Una fase sin observaciones de las unidades tratadas (por ejemplo, porque la estación
+    estaba cerrada) no se estima. Regresa una tabla con una fila por fase.
+    """
+    datos = largo.copy()
+    primera = min(pd.Timestamp(inicio) for inicio, _ in fases.values())
+    datos["fase"] = np.where(datos["periodo"] < primera, "previo", None)
+    for nombre, (inicio, fin) in fases.items():
+        en_fase = (datos["periodo"] >= pd.Timestamp(inicio)) & (datos["periodo"] <= pd.Timestamp(fin))
+        datos.loc[en_fase, "fase"] = nombre
+    datos = datos[datos["fase"].notna()].copy()
+
+    columnas = {}
+    for i, nombre in enumerate(fases):
+        columna = f"tratada_fase_{i}"
+        datos[columna] = ((datos["fase"] == nombre) & (datos["tratada"] == 1)).astype(int)
+        if datos[columna].sum() > 0:
+            columnas[nombre] = columna
+
+    grupos = datos["unidad"].astype("category").cat.codes
+    ajuste = smf.ols("log_afluencia ~ C(unidad) + C(periodo) + " + " + ".join(columnas.values()),
+                     data=datos).fit(cov_type="cluster", cov_kwds={"groups": grupos})
+    intervalos = ajuste.conf_int()
+    filas = {}
+    for nombre in fases:
+        if nombre not in columnas:
+            filas[nombre] = {"efecto (%)": np.nan, "ic_inf (%)": np.nan, "ic_sup (%)": np.nan, "p_valor": np.nan}
+            continue
+        c = columnas[nombre]
+        filas[nombre] = {
+            "efecto (%)": 100 * (np.exp(ajuste.params[c]) - 1),
+            "ic_inf (%)": 100 * (np.exp(intervalos.loc[c, 0]) - 1),
+            "ic_sup (%)": 100 * (np.exp(intervalos.loc[c, 1]) - 1),
+            "p_valor": ajuste.pvalues[c],
+        }
+    return pd.DataFrame(filas).T
+
 
 # ---------------------------------------------------------------------------
 # Control sintético
